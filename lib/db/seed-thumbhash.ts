@@ -93,7 +93,7 @@ async function batchUpdateThumbHash(
 async function main() {
   try {
     const bookCount = await processEntities<BookData>(
-      path.resolve('./lib/db/books-full.json'),
+      path.resolve('./lib/db/books.json'),
       CHECKPOINT_FILE,
       BATCH_SIZE,
       batchUpdateThumbHash,

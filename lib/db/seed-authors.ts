@@ -43,7 +43,7 @@ async function batchInsertAuthors(
 async function main() {
   try {
     const authorCount = await processEntities<AuthorData>(
-      path.resolve('./lib/db/authors-full.json'),
+      path.resolve('./lib/db/authors.json'),
       CHECKPOINT_FILE,
       BATCH_SIZE,
       batchInsertAuthors,

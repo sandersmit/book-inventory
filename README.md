@@ -8,6 +8,8 @@ This is a book inventory app built with Next.js, Drizzle, and PostgreSQL. The da
 
 This is currently using a Postgres extension called `unaccent` to remove accents from the book titles. This also uses the pgvector extension to use Postgres as a vector store. To install these extensions, run the following command on your database:
 
+Copy `.env.example` to `.env` (or `.env.local`) and fill in your `POSTGRES_URL` connection string before running any DB scripts.
+
 ```sql
 CREATE EXTENSION IF NOT EXISTS unaccent;
 CREATE EXTENSION IF NOT EXISTS vector;
