@@ -14,8 +14,9 @@ export default async function Page(
   }
 ) {
   const searchParams = await props.searchParams;
-  const parsedSearchParams = parseSearchParams(searchParams);
 
+  const parsedSearchParams = parseSearchParams(searchParams);
+  console.log('parsedSearchParams', parsedSearchParams);
   const [books, estimatedTotal] = await Promise.all([
     fetchBooksWithPagination(parsedSearchParams),
     estimateTotalBooks(parsedSearchParams),
@@ -23,7 +24,7 @@ export default async function Page(
 
   const totalPages = Math.ceil(estimatedTotal / ITEMS_PER_PAGE);
   const currentPage = Math.max(1, Number(parsedSearchParams.page) || 1);
-
+  console.log("estimatedTotal", estimatedTotal, "totalPages", totalPages, "currentPage", currentPage)
   return (
     <div className="flex flex-col h-full">
       <div className="flex-grow overflow-auto min-h-[200px]">

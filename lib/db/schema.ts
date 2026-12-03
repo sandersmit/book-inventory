@@ -1,3 +1,6 @@
+// This file defines the database schema for the app using Drizzle ORM. In practice, it tells Postgres what tables exist, what columns they have, and how they relate to each other.
+// Read more in Readme.md
+
 import {
   pgTable,
   serial,
@@ -11,6 +14,7 @@ import {
   index,
 } from 'drizzle-orm/pg-core';
 import { relations, sql } from 'drizzle-orm';
+import { Book } from 'lucide-react';
 
 export type SelectBook = typeof books.$inferSelect;
 export type Book = Pick<SelectBook, 'id' | 'title' | 'image_url' | 'thumbhash'>;

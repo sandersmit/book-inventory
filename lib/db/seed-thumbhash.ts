@@ -10,7 +10,7 @@ import pLimit from 'p-limit';
 const BATCH_SIZE = 900;
 const CHECKPOINT_FILE = 'thumbhash_update_checkpoint.json';
 const TOTAL_BOOKS = 2360655;
-const CONCURRENCY_LIMIT = 10;
+const CONCURRENCY_LIMIT = 20;
 
 interface BookData {
   image_url: string | null;
@@ -97,11 +97,10 @@ async function main() {
       CHECKPOINT_FILE,
       BATCH_SIZE,
       batchUpdateThumbHash,
-      sql,
-      TOTAL_BOOKS
+      sql
     );
     console.log(
-      `Updated thumbhash for ${bookCount.toLocaleString()} / ${TOTAL_BOOKS.toLocaleString()} books`
+      `Updated thumbhash for ${bookCount.toLocaleString()} books`
     );
   } catch (error) {
     console.error('Error updating thumbhash:', error);

@@ -1,5 +1,7 @@
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
+// cva is a utility for creating class variance authority, which allows you to define variants for your components
+// 
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"

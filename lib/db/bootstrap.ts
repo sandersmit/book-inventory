@@ -1,3 +1,6 @@
+// This file is a database initialization script. Its job is to make sure the PostgreSQL database has the required schema before the app starts using it.
+// Read more in Readme.md
+
 import { sql } from './drizzle';
 
 async function main() {

@@ -34,7 +34,7 @@ const LISTS = [
   {
     name: 'Sci-Fi & Fantasy',
     isbns:
-      '0441172717,0345339703,0553293354,0345453743,055357342X,0060850523,0812504824,0345349571,055357339X,0345337662,0345339681,0345391802,0553283685,0553291442,0553573403,0345453751,0345337697,0345538374,0064404994,0345388827,0345370775,0345337581,0345340981,0553293370,0345538374,0553293354,0553380168,0812550706,055357342X,0345391802,0345339703,0441007465,0345337697,055327839X,055357342X,0345337697,0812536355,0345339703,055338256X,0345341929,055327839X,0345355355,0553291442,0345453743,0345337697,0553380133,0441007465,0345337697,0345391802,0345339703,055357342X,0345349571,0345339703,0345339681,0345341929,0345391802',
+      '1419700251,0345339703,0553293354,0345453743,055357342X,0060850523,0812504824,0345349571,055357339X,0345337662,0345339681,0345391802,0553283685,0553291442,0553573403,0345453751,0345337697,0345538374,0064404994,0345388827,0345370775,0345337581,0345340981,0553293370,0345538374,0553293354,0553380168,0812550706,055357342X,0345391802,0345339703,0441007465,0345337697,055327839X,055357342X,0345337697,0812536355,0345339703,055338256X,0345341929,055327839X,0345355355,0553291442,0345453743,0345337697,0553380133,0441007465,0345337697,0345391802,0345339703,055357342X,0345349571,0345339703,0345339681,0345341929,0345391802',
   },
 ];
 
@@ -50,16 +50,17 @@ const LANGUAGES = [
 ];
 
 interface FilterProps {
-  searchParams: URLSearchParams;
+  searchParams;
 }
 
 function FilterBase({ searchParams }: FilterProps) {
   const router = useRouter();
+  console.log("router", router);
   const [isPending, startTransition] = useTransition();
-
-  const initialFilters = parseSearchParams(Object.fromEntries(searchParams));
-  const [optimisticFilters, setOptimisticFilters] =
-    useOptimistic<SearchParams>(initialFilters);
+  console.log('searchParams', searchParams);
+  const initialFilters = Object.fromEntries(searchParams);
+  console.log('initialFilters', initialFilters);
+  const [optimisticFilters, setOptimisticFilters] = useOptimistic(initialFilters);
 
   const updateURL = (newFilters: SearchParams) => {
     const queryString = stringifySearchParams(newFilters);
@@ -67,18 +68,21 @@ function FilterBase({ searchParams }: FilterProps) {
   };
 
   const handleFilterChange = (
-    filterType: keyof SearchParams,
+    filterType: string,
     value: string | undefined
   ) => {
     startTransition(() => {
+      console.log('handleFilterChange', optimisticFilters);
       const newFilters = { ...optimisticFilters, [filterType]: value };
       setOptimisticFilters(newFilters);
-      updateURL(newFilters);
+     updateURL(newFilters);
     });
   };
 
   const handleListToggle = (isbns: string) => {
     startTransition(() => {
+      //
+      console.log('handleListToggle', isbns);
       const newIsbns = isbns.split(',');
       const currentIsbns = optimisticFilters.isbn?.split(',') || [];
 
@@ -154,13 +158,14 @@ function FilterBase({ searchParams }: FilterProps) {
               value={optimisticFilters.lng || 'en'}
               onValueChange={(value) => handleFilterChange('lng', value)}
             >
+             
               <SelectTrigger id="language" className="mt-2">
                 <SelectValue placeholder="Select language" />
               </SelectTrigger>
               <SelectContent>
                 {LANGUAGES.map((lang) => (
                   <SelectItem key={lang.value} value={lang.value}>
-                    {lang.label}
+                    {lang.label} {lang.value}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -233,5 +238,6 @@ export function FilterFallback() {
 
 export function Filter() {
   const searchParams = useSearchParams();
+  console.log('Filter searchParams', searchParams);
   return <FilterBase searchParams={searchParams} />;
 }

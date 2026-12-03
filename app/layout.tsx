@@ -44,11 +44,14 @@ export default function RootLayout({
                 </Suspense>
               </div>
             </div>
+            {/* children are rendered here from the page.tsx file
+            which is the main content of the page */}
             <div className="flex-1 flex flex-col p-4">{children}</div>
           </div>
         </div>
-        <Toaster closeButton />
-        <WelcomeToast />
+        
+        {/* <Toaster closeButton />
+        <WelcomeToast /> */}
       </body>
     </html>
   );

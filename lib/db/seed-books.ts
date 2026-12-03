@@ -7,7 +7,7 @@ const BATCH_SIZE = 900;
 const CHECKPOINT_FILE = 'book_import_checkpoint.json';
 
 // https://datarepo.eng.ucsd.edu/mcauley_group/gdrive/goodreads/goodreads_books.json.gz
-const TOTAL_BOOKS = 4; // 2360655 in full dataset, 4 in sample data
+//const TOTAL_BOOKS = 10; // 2360655 in full dataset, 4 in sample data
 
 interface BookData {
   isbn: string | null;
@@ -77,11 +77,10 @@ async function main() {
       CHECKPOINT_FILE,
       BATCH_SIZE,
       batchInsertBooks,
-      sql,
-      TOTAL_BOOKS
+      sql
     );
     console.log(
-      `Seeded ${bookCount.toLocaleString()} / ${TOTAL_BOOKS.toLocaleString()} books`
+      `Seeded ${bookCount.toLocaleString()} books`
     );
   } catch (error) {
     console.error('Error seeding books:', error);

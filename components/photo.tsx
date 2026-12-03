@@ -15,6 +15,8 @@ export function Photo({
   priority: boolean;
 }) {
   return (
+    <div>
+    
     <div className="relative aspect-[2/3] w-full overflow-hidden rounded-md bg-muted shadow-md">
       <Image
         alt={title}
@@ -27,5 +29,7 @@ export function Photo({
         className="object-cover"
       />
     </div>
+      <h5>{title}</h5>
+  </div>
   );
 }

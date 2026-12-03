@@ -10,8 +10,10 @@ export async function BooksGrid({
   books: Book[];
   searchParams: SearchParams;
 }) {
+  console.log('books', books.length);
   return (
     <div className="grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7">
+     
       {!books?.length ? (
         <p className="text-center text-muted-foreground col-span-full">
           No books found.
@@ -45,18 +47,17 @@ function BookLink({
   }
 
   let noFilters = Object.values(searchParams).every((v) => v === undefined);
-
   return (
     <Link
       href={`/${book.id}?${stringifySearchParams(searchParams)}`}
       key={book.id}
-      className="block transition ease-in-out md:hover:scale-105"
+      className="inline transition ease-in-out md:hover:scale-105"
       prefetch={noFilters ? true : null}
     >
       <Photo
         src={book.image_url!}
         title={book.title}
-        thumbhash={book.thumbhash!}
+        thumbhash={book.thumbhash}
         priority={priority}
       />
     </Link>

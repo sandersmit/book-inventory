@@ -5,7 +5,7 @@ import { SearchParams } from '@/lib/url-state';
 
 export const ITEMS_PER_PAGE = 28;
 export const EMPTY_IMAGE_URL =
-  'https://s.gr-assets.com/assets/nophoto/book/111x148-bcc042a9c91a29c1d680899eff700a03.png';
+  'https://s.gr-assets.com/assets/nophoto/book/111x148-bcc042a9c91a29c1d680899eff700a04.png';
 
 const yearFilter = (yr?: string) => {
   if (yr) {
@@ -82,8 +82,10 @@ export async function fetchBooksWithPagination(searchParams: SearchParams) {
     searchFilter(searchParams.search),
     isbnFilter(searchParams.isbn),
   ].filter(Boolean);
+  console.log("filters:",filters)
 
   const whereClause = filters.length > 0 ? and(...filters) : undefined;
+  console.log("whereClause:",whereClause)
   const offset = (requestedPage - 1) * ITEMS_PER_PAGE;
 
   const paginatedBooks = await db
@@ -98,7 +100,7 @@ export async function fetchBooksWithPagination(searchParams: SearchParams) {
     .orderBy(books.id)
     .limit(ITEMS_PER_PAGE)
     .offset(offset);
-
+    console.log("paginatedBooks:",paginatedBooks)
   return paginatedBooks;
 }
 
